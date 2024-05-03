@@ -1,0 +1,7 @@
+#files
+.ipynb_checkpoints
+#dirs
+hashes_AS_Valhalla/
+__pycache__/
+hoar_sort_cpp/
+

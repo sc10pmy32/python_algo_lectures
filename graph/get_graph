@@ -1,0 +1,37 @@
+def get_digraph_from_edges(read_str):
+    """Gets digraph as adjacency lists from list of edges,
+    reading from a stream by read_str method
+    first string consists of 2 numbers: number of vertexes and number of edges separated with ' '
+    next m strings are edges like 'vertex1_id vertex2_id'
+    Returns number of vertexes, number of edges and digraph
+    """
+    digraph={}
+    n,m=map(int,read_str().split())
+    for _ in range(m):
+        v,u=map(int,read_str().split())
+        if v in digraph:
+            digraph[v].add(u)
+        else:
+            digraph[v]={u}
+    return digraph
+
+def get_graph_from_edges(read_str):
+    """Gets graph as adjacency lists from list of edges,
+    reading from a stream by read_str method
+    first string consists of 2 numbers: number of vertexes and number of edges separated with ' '
+    next m strings are edges like 'vertex1_id vertex2_id'
+    Returns number of vertexes and graph
+    """
+    graph={}
+    n,m=map(int,read_str().split())
+    for _ in range(m):
+        v1,v2=map(int,read_str().split())
+        for u,v in (v1,v2),(v2,v1):
+            if v in graph:
+                graph[v].add(u)
+            else:
+                graph[v]={u}
+    for v in range(n):
+        if v not in graph:
+            graph[v]=set()
+    return graph,n
